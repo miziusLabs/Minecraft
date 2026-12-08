@@ -33,7 +33,7 @@ List supported versions and the current default.
 minecraft versions --json
 ```
 
-Launch the default version, 26.3.
+Launch the default version, 26.4.
 
 ```powershell
 minecraft launch --username Agent --json
@@ -47,7 +47,7 @@ minecraft launch 26.2 --username Agent
 
 The launch command waits for the local command endpoint and returns the client process, instance directory, log path, and port. Use `minecraft status --json` to inspect the running client. Use `minecraft stop` to stop it before switching versions.
 
-The bundled mod supports every stable Minecraft Java release from 1.21.4 through 26.3. This includes 1.21.4 through 1.21.11 and 26.1, 26.1.1, 26.1.2, 26.2, and 26.3. The CLI accepts only versions listed by `minecraft versions`.
+The bundled mod supports every stable Minecraft Java release from 1.21.4 through 26.4. This includes 1.21.4 through 1.21.11 and 26.1, 26.1.1, 26.1.2, 26.2, 26.3, and 26.4. The CLI accepts only versions listed by `minecraft versions`.
 
 Launch Minecraft 1.21.4 explicitly.
 

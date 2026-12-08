@@ -8,6 +8,12 @@ import org.spongepowered.asm.mixin.gen.Invoker
 
 @Mixin(MouseHandler::class)
 interface MouseAccess {
+    @Accessor("xpos")
+    fun `control$xpos`(): Double
+
+    @Accessor("ypos")
+    fun `control$ypos`(): Double
+
     @Invoker("onButton")
     fun `control$onButton`(window: Long, button: MouseButtonInfo, action: Int)
 

@@ -130,6 +130,9 @@ class InputCodesTest {
         val event = InputCodes.keyEvent(87, 0)
         assertEquals(actualConstant("KEY_W"), recordInt(event, 0))
         assertEquals(if (sdl) actualConstant("KEYCODE_W") else 0, recordInt(event, 1))
+        event.javaClass.recordComponents.find { it.name == "repeat" }?.let {
+            assertEquals(false, it.accessor.invoke(event))
+        }
     }
 
     private fun recordInt(value: Any, index: Int): Int =

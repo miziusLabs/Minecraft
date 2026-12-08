@@ -1,12 +1,12 @@
 {
-  "defaultVersion": "26.3",
+  "defaultVersion": "26.4",
   "versions": {
     "1.21.4": {
       "loader": "0.20.1",
       "java": 21,
       "mod": {
         "file": "artifacts/minecraft-control-1.21.4.jar",
-        "sha256": "d29a14c3f9a1f42c0d10ee0f40de543c0aa67701732e9a233038fc57d2483574"
+        "sha256": "27c51e338ee23a0b40b0f4928fc4eb039d43066c5ff4ef82876330a9c93818c0"
       }
     },
     "1.21.5": {
@@ -14,7 +14,7 @@
       "java": 21,
       "mod": {
         "file": "artifacts/minecraft-control-1.21.5.jar",
-        "sha256": "d155a9f0ae99a1cf2b8d8d644fd33248304481e51539accc37e317ba140ce671"
+        "sha256": "9f965dd12907e774c37edfdd334d3031c41277a440a905b126f6622f7ad0c3e6"
       }
     },
     "1.21.6": {
@@ -22,7 +22,7 @@
       "java": 21,
       "mod": {
         "file": "artifacts/minecraft-control-1.21.6.jar",
-        "sha256": "269601832d4aa651aabf96162bd89ce589fe1b18a1f0d113dd2063a379a13589"
+        "sha256": "f44b5cdee53c161aa88607d5a2becabe87c0f592bf80241ae24ca2b2a69ec6cc"
       }
     },
     "1.21.7": {
@@ -30,7 +30,7 @@
       "java": 21,
       "mod": {
         "file": "artifacts/minecraft-control-1.21.7.jar",
-        "sha256": "0f902a0b7aa3f4910df1717c44537fc9b7bb70d0e829d2ef6ef5e4d5421b9bc4"
+        "sha256": "36723f684e41d3151c302d5a61a04425ad55b20442c91b66c61bb17daec23f75"
       }
     },
     "1.21.8": {
@@ -38,7 +38,7 @@
       "java": 21,
       "mod": {
         "file": "artifacts/minecraft-control-1.21.8.jar",
-        "sha256": "f6cfb8c236c54834ba91a92e31f1047f8d34975484e873fb30a1bcf6038026c0"
+        "sha256": "6b2b90b5878fbc7328855f2f9149f8ad8e17d8b558bcf349a78f658c32480045"
       }
     },
     "1.21.9": {
@@ -46,7 +46,7 @@
       "java": 21,
       "mod": {
         "file": "artifacts/minecraft-control-1.21.9.jar",
-        "sha256": "93d84eb2b171ae9abd10121fb6478f33fc49c478db2493e5eaa55dbd5d40b74c"
+        "sha256": "c045d13fecc82365bd4bea369cb0cf089b6f4065884f3663f08271afb9584933"
       }
     },
     "1.21.10": {
@@ -54,7 +54,7 @@
       "java": 21,
       "mod": {
         "file": "artifacts/minecraft-control-1.21.10.jar",
-        "sha256": "9de6e0f2883e0916cc61074b659700c9f0b25a3cef1e54773a36fe50ea4f9686"
+        "sha256": "1e77df7f0d9d5d42142c8f468d92e2f9435f12d12da66b5aee44e5edcf670e69"
       }
     },
     "1.21.11": {
@@ -62,7 +62,7 @@
       "java": 21,
       "mod": {
         "file": "artifacts/minecraft-control-1.21.11.jar",
-        "sha256": "be27d4fe7b9ae74d16a54c2ede1072926ed944c5a830bb72cfb73999653cd541"
+        "sha256": "27013e617a9f332e060fb8dbc194c35ae7e07d29970f3dc613d84b2d447c1dfd"
       }
     },
     "26.1": {
@@ -70,7 +70,7 @@
       "java": 25,
       "mod": {
         "file": "artifacts/minecraft-control-26.1.jar",
-        "sha256": "a417c6ff8194440765e55318914494cf851f936dda30c2094d9552e2bb2e8ff4"
+        "sha256": "2a0b0af037d375c115bbf4269fb438728e8917b7b5c69a48f6891117f6ab5777"
       }
     },
     "26.1.1": {
@@ -78,7 +78,7 @@
       "java": 25,
       "mod": {
         "file": "artifacts/minecraft-control-26.1.1.jar",
-        "sha256": "98a2df604ec6d78e569ea781d11fcdf26c80233b0e24f7e1f3d23b3787918720"
+        "sha256": "51ee8557426a21917788b5e2253b0e09a1c559bd9556b81a6b8f491f60759a5e"
       }
     },
     "26.1.2": {
@@ -86,7 +86,7 @@
       "java": 25,
       "mod": {
         "file": "artifacts/minecraft-control-26.1.2.jar",
-        "sha256": "8835f9079afbb72eb7b1cb18b167c5c98496d19697a8d97fd25be253fcc2fbbf"
+        "sha256": "ae4960ea3e463a94cda926833319647a76bcb9f80f923265c7f5756af4d35369"
       }
     },
     "26.2": {
@@ -94,7 +94,7 @@
       "java": 25,
       "mod": {
         "file": "artifacts/minecraft-control-26.2.jar",
-        "sha256": "c6474720e23cbea34ee20c41dd6ce08a3b2f4d12a1103565ac67f92fc4efe449"
+        "sha256": "44d600415f8b89df62c517dfbf811d52eb1ec7deeff368f7528d73085487e924"
       }
     },
     "26.3": {
@@ -102,7 +102,15 @@
       "java": 25,
       "mod": {
         "file": "artifacts/minecraft-control-26.3.jar",
-        "sha256": "52f661e972ea5b4f618f82696758f6c02ce4b03aa008f4185d39f3446ae2b7e6"
+        "sha256": "a1a17d1628567f74f63d0de6c7084bd4f8b7f910487294e12f963527c4b77629"
+      }
+    },
+    "26.4": {
+      "loader": "0.20.1",
+      "java": 25,
+      "mod": {
+        "file": "artifacts/minecraft-control-26.4.jar",
+        "sha256": "beee7143361614977705d30e61043c41432cc4656978e5bc9317c239f897fd5a"
       }
     }
   }

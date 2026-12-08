@@ -223,7 +223,7 @@ internal class InputCodeBackend(
     }
 
     fun keyEvent(code: Int, modifiers: Int): KeyEvent =
-        KeyEvent(nativeKey(code), if (sdl) sdlKeycode(code) else 0, modifiers)
+        ClientInputEventAccess.key(nativeKey(code), if (sdl) sdlKeycode(code) else 0, modifiers)
 
     fun modifiers(held: (Int) -> Boolean): Int {
         var result = 0

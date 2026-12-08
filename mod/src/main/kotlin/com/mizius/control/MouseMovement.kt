@@ -1,5 +1,6 @@
 package com.mizius.control
 
+import com.mizius.control.mixin.MouseAccess
 import net.minecraft.client.MouseHandler
 import java.lang.reflect.InvocationTargetException
 
@@ -12,7 +13,8 @@ internal object MouseMovement {
     fun move(mouse: MouseHandler, window: Long, x: Double, y: Double) {
         try {
             if (onMove.parameterCount == 5) {
-                onMove.invoke(mouse, window, x, y, x - mouse.xpos(), y - mouse.ypos())
+                val access = mouse as MouseAccess
+                onMove.invoke(mouse, window, x, y, x - access.`control$xpos`(), y - access.`control$ypos`())
             } else {
                 onMove.invoke(mouse, window, x, y)
             }

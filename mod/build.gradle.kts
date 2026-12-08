@@ -1,8 +1,8 @@
 import java.util.Properties
 
 plugins {
-    id("net.fabricmc.fabric-loom") version "1.17.12" apply false
-    id("net.fabricmc.fabric-loom-remap") version "1.17.12" apply false
+    id("net.fabricmc.fabric-loom") version "1.19.7" apply false
+    id("net.fabricmc.fabric-loom-remap") version "1.19.7" apply false
     kotlin("jvm") version "2.4.20"
 }
 
@@ -111,6 +111,7 @@ if (recordInputMinecraft) {
     val recordInputReplacements = mutableListOf(
         "com/mizius/control/ClientScreenAccess.kt",
         "com/mizius/control/RenderTargetAccess.kt",
+        "com/mizius/control/ClientInputEventAccess.kt",
     )
     if (minecraftVersion.startsWith("1.21.")) {
         recordInputReplacements += listOf(
@@ -121,7 +122,6 @@ if (recordInputMinecraft) {
             "com/mizius/control/mixin/WindowCreationMixin.kt",
             "com/mizius/control/InputCodes.kt",
             "com/mizius/control/MouseMovement.kt",
-            "com/mizius/control/ClientInputEventAccess.kt",
             "com/mizius/control/WindowFocusAccess.kt",
         )
     }
@@ -137,6 +137,14 @@ if (recordInputMinecraft) {
             fileTree("src/main/kotlin") { exclude(recordInputReplacements) },
             legacyGameRendererMixin,
             recordInputApiSources,
+            if (legacyMinecraft) files() else fileTree("src/versions/26.1-26.3/kotlin"),
+        ))
+    }
+} else if (minecraftVersion in setOf("26.2", "26.3")) {
+    tasks.named<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>("compileKotlin") {
+        setSource(files(
+            fileTree("src/main/kotlin") { exclude("com/mizius/control/ClientInputEventAccess.kt") },
+            fileTree("src/versions/26.1-26.3/kotlin"),
         ))
     }
 } else if (legacyMinecraft) {
