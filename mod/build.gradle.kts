@@ -188,10 +188,13 @@ if (recordInputMinecraft) {
             legacyApiSources,
         ))
     }
+}
+
+if (legacyMinecraft) {
     tasks.named<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>("compileTestKotlin") {
         setSource(files(
             fileTree("src/test/kotlin") { exclude("com/mizius/control/InputCodesTest.kt") },
-            fileTree("src/versions/1.21.4-1.21.8/test/kotlin"),
+            fileTree("src/versions/1.21.4-1.21.11/test/kotlin"),
         ))
     }
 }
