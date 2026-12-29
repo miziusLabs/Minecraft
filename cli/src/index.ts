@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { access, copyFile, mkdir, writeFile } from 'node:fs/promises';
 import { readManifest } from './core.js';
-import { command as controlCommand, controlReady, controlUrl, launch, stop, validateControlPort } from './launch.js';
+import { command as controlCommand, clientReady, controlReady, controlUrl, launch, stop, validateControlPort } from './launch.js';
 import { clientPlatformSupported } from './install.js';
 import { acquireLock, running } from './process.js';
 import type { RunningClient } from './process.js';
@@ -155,7 +155,7 @@ async function main(): Promise<void> {
     try { await access(root); } catch { output({ running: false, ready: false }); return; }
     const record = await running(root);
     let ready = false;
-    if (record) { try { await controlReady(controlUrl(record.port)); ready = true; } catch { /* The process may still be starting. */ } }
+    if (record) { try { await clientReady(controlUrl(record.port), record.version); ready = true; } catch { /* The process may still be starting. */ } }
     output({ running: !!record, ready, ...(record ? describe(record) : {}) }); return;
   }
   if (commandName === 'state') {

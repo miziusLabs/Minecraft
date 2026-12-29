@@ -148,14 +148,16 @@ On Linux, managed data defaults to `$XDG_DATA_HOME/mizius/Minecraft`, or
 `mizius_minecraft_home` override works on all platforms. Linux x64 requires glibc.
 
 On systems with APT, DNF, or pacman, the npm installer checks for Xvfb, xauth,
-Mesa software rendering and the client libraries. It installs missing packages
-as root or through noninteractive sudo. The CLI repeats this check before a
-headless launch so it also works when npm skips install scripts.
+the Vulkan loader, Mesa software drivers and the client libraries. It installs missing packages
+as root or through noninteractive sudo. The CLI repeats this check at launch,
+even on desktops where npm skipped install scripts.
 
 Use `minecraft launch` on both desktops and headless machines. The CLI downloads
-Java and uses the current X11 or Wayland display when available. Otherwise it
+Java and checks for X11 with GLX or a Wayland display. Otherwise it
 starts a private 1280×720 virtual display and closes it when Minecraft exits.
-No display variables or extra launch flags are required.
+Minecraft 26.4 can use Mesa software Vulkan on Linux without a GPU.
+No display variables or extra launch flags are required. Launch and status
+check that the game thread can report its screen and window size.
 
 ### npm release setup
 

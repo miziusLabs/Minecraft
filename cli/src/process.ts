@@ -6,7 +6,7 @@ import { createServer } from 'node:net';
 import path from 'node:path';
 
 const exec = promisify(execFile);
-export interface Identity { pid: number; started: string; executable: string; commandLine: string }
+export interface Identity { pid: number; group?: number; started: string; executable: string; commandLine: string }
 export interface RunningClient { identity: Identity; instance: string; version: string; log: string; port: number }
 
 async function powershell(script: string): Promise<string> {
@@ -31,7 +31,8 @@ export async function identity(pid: number): Promise<Identity | null> {
       const after = await readStat();
       const start = (stat: string) => stat.slice(stat.lastIndexOf(')') + 2).split(' ')[19];
       if (start(before) !== start(after) || !commandLine) return null;
-      return { pid, started: `${boot.trim()}:${start(after)}`, executable, commandLine };
+      const group = Number(after.slice(after.lastIndexOf(')') + 2).split(' ')[2]);
+      return { pid, group, started: `${boot.trim()}:${start(after)}`, executable, commandLine };
     } catch (error) {
       if ((error as NodeJS.ErrnoException).code === 'EACCES') {
         try {
@@ -111,10 +112,12 @@ function validControlPort(port: number): boolean {
 export async function stopClient(record: RunningClient): Promise<void> {
   if (process.platform === 'linux' || process.platform === 'darwin') {
     const signal = async (value: NodeJS.Signals) => {
-      if (matchesProcess(await identity(record.identity.pid), record.identity, record.instance)) {
-        try { process.kill(record.identity.pid, value); }
-        catch (error) { if ((error as NodeJS.ErrnoException).code !== 'ESRCH') throw error; }
-      }
+      const actual = await identity(record.identity.pid);
+      if (!actual || !matchesProcess(actual, record.identity, record.instance)) return;
+      // Detached Linux clients lead a private process group that includes native error dialogs.
+      const target = actual.group === actual.pid && actual.pid > 1 ? -actual.pid : actual.pid;
+      try { process.kill(target, value); }
+      catch (error) { if ((error as NodeJS.ErrnoException).code !== 'ESRCH') throw error; }
     };
     await signal('SIGTERM');
     for (let attempt = 0; attempt < 100; attempt++) {

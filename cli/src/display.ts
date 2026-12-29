@@ -23,8 +23,9 @@ async function desktopAvailable(): Promise<boolean> {
   const { DISPLAY, WAYLAND_DISPLAY, XDG_RUNTIME_DIR } = process.env;
   if (DISPLAY) {
     try {
-      await exec('xdpyinfo', [], { timeout: 2000 });
-      return true;
+      const { stdout } = await exec('xdpyinfo', [], { timeout: 2000 });
+      // A reachable X socket alone does not guarantee a graphics-capable display.
+      if (/^\s*GLX\s*$/m.test(stdout)) return true;
     } catch (error) {
       // Minimal desktops may have X11 without the diagnostic tools.
       if ((error as NodeJS.ErrnoException).code === 'ENOENT') {
@@ -38,15 +39,21 @@ async function desktopAvailable(): Promise<boolean> {
   return !!XDG_RUNTIME_DIR && socketAvailable(path.join(XDG_RUNTIME_DIR, WAYLAND_DISPLAY));
 }
 
-export async function startClient(java: string, args: string[], cwd: string, log: number) {
+export async function startClient(java: string, args: string[], cwd: string, log: number, version: string) {
   const options = { cwd, detached: true, windowsHide: false };
-  if (process.platform !== 'linux' || await desktopAvailable()) {
+  if (process.platform !== 'linux') {
     return spawn(java, args, { ...options, stdio: ['ignore', log, log] });
   }
 
-  // Some npm installations skip lifecycle scripts. Recheck before a headless launch.
+  // Some npm installations skip lifecycle scripts. Recheck even when a desktop is present.
   const setup = fileURLToPath(new URL('../scripts/install-display.mjs', import.meta.url));
   await exec(process.execPath, [setup], { maxBuffer: 10 * 1024 * 1024 });
+
+  // RenderPearl skips Mesa's CPU device by default. Keep hardware devices available.
+  if (version === '26.4') args = ['-Drenderpearl.vulkan.allowcpudevice=true', ...args];
+  if (await desktopAvailable()) {
+    return spawn(java, args, { ...options, stdio: ['ignore', log, log] });
+  }
 
   // xvfb-run allocates a display and private Xauthority directory, then waits for its command.
   // Java inherits the write end of the pipe on fd 3. Even a crash closes it, so cat exits

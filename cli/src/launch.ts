@@ -39,6 +39,16 @@ export async function controlReady(url = CONTROL_URL): Promise<void> {
   if (result.ready !== true) throw new Error('Minecraft command endpoint is not ready.');
 }
 
+// Fabric opens /health before Minecraft creates its window. State runs on the game thread.
+export async function clientReady(url: string, version: string): Promise<void> {
+  await controlReady(url);
+  const state = await command('state', {}, url, 5000);
+  if (state.version !== version || !(state.width > 0 && state.height > 0) || !state.screen
+      || state.screen === 'GenericMessageScreen' || (state.screen === 'gameplay' && !state.in_world)) {
+    throw new Error('Minecraft has not finished starting.');
+  }
+}
+
 export async function requireFreePort(port = 8765): Promise<void> {
   await new Promise<void>((resolve, reject) => {
     const socket = createServer();
@@ -81,7 +91,7 @@ export async function launch(root: string, packageRoot: string, requested: strin
     const output = await open(log, 'w');
     try {
       const args = installation.launch(username, uuid, port, background);
-      child = await startClient(installation.java, args, installation.instance, output.fd);
+      child = await startClient(installation.java, args, installation.instance, output.fd, version);
       child.on('error', error => { childError = error; });
     } finally { await output.close(); }
     if (!child.pid) throw new Error(`Could not start Minecraft. See ${log}`);
@@ -93,7 +103,20 @@ export async function launch(root: string, packageRoot: string, requested: strin
     const deadline = Date.now() + 180_000;
     while (Date.now() < deadline) {
       if (childError || child.exitCode !== null || child.signalCode !== null) throw new Error(`Minecraft exited during startup. See ${log}`, { cause: childError });
-      try { await controlReady(url); child.unref(); return record; } catch { await delay(1000); }
+      try {
+        await clientReady(url, version);
+      } catch {
+        if (process.platform === 'linux') {
+          const output = await readFile(log, 'utf8');
+          if (output.includes('Failed to create backend Vulkan') && output.includes('Failed to create backend OpenGL')) {
+            throw new Error(`Minecraft could not initialize Vulkan or OpenGL. See ${log}`);
+          }
+        }
+        await delay(1000);
+        continue;
+      }
+      child.unref();
+      return record;
     }
     throw new Error(`Minecraft command endpoint did not become ready within 180 seconds. See ${log}`);
   } catch (error) {
