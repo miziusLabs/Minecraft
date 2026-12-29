@@ -1,6 +1,6 @@
 import { createHash, randomUUID } from 'node:crypto';
 import { execFile, spawn } from 'node:child_process';
-import { createWriteStream } from 'node:fs';
+import { createWriteStream, existsSync } from 'node:fs';
 import { cp, mkdir, mkdtemp, readFile, realpath, rename, rm } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
@@ -354,6 +354,11 @@ async function updateGlobalCli(packageRoot: string, globalPackageRoot: string, n
         const installedMetadata = await readPackageMetadata(globalPackageRoot);
         if (installedMetadata.name !== '@mizius/minecraft' || installedMetadata.version !== latestVersion) {
           throw new Error('npm installed a package with unexpected name or version metadata.');
+        }
+        // Self-updates skip npm lifecycle scripts. Run only the verified CLI's display setup.
+        const setup = path.join(globalPackageRoot, 'scripts', 'install-display.mjs');
+        if (process.platform === 'linux' && existsSync(setup)) {
+          await runProcess(process.execPath, [setup], 300_000);
         }
       } catch (error) {
         try {

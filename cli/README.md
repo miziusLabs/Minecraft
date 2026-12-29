@@ -145,25 +145,17 @@ automatically. The client window requires a logged-in desktop session.
 
 On Linux, managed data defaults to `$XDG_DATA_HOME/mizius/Minecraft`, or
 `~/.local/share/mizius/Minecraft` when `XDG_DATA_HOME` is unset. The
-`mizius_minecraft_home` override works on all platforms. Linux requires glibc,
-an X11 or Wayland display, OpenGL or Vulkan drivers, and the LWJGL desktop libraries.
-On Ubuntu 24.04, install the desktop dependencies with
-`apt-get install libgl1-mesa-dri libglx-mesa0 libxrandr2 libxcursor1 libxi6 libxinerama1 libasound2t64 libegl1 libopengl0 libvulkan1 mesa-vulkan-drivers`.
-Java downloads automatically. For a headless session, install `xvfb` and keep
-its display server running for the lifetime of the client.
+`mizius_minecraft_home` override works on all platforms. Linux x64 requires glibc.
 
-```sh
-Xvfb :99 -screen 0 1280x720x24 -nolisten tcp -noreset > /tmp/minecraft-xvfb.log 2>&1 &
-export DISPLAY=:99
-export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-$(mktemp -d)}"
-export LIBGL_ALWAYS_SOFTWARE=1
-minecraft launch --json
-minecraft control state --json
-```
+On systems with APT, DNF, or pacman, the npm installer checks for Xvfb, xauth,
+Mesa software rendering and the client libraries. It installs missing packages
+as root or through noninteractive sudo. The CLI repeats this check before a
+headless launch so it also works when npm skips install scripts.
 
-This uses Mesa software rendering rather than a physical GPU. Minecraft 26.3
-can use software Vulkan when the virtual display cannot provide its OpenGL context.
-
+Use `minecraft launch` on both desktops and headless machines. The CLI downloads
+Java and uses the current X11 or Wayland display when available. Otherwise it
+starts a private 1280×720 virtual display and closes it when Minecraft exits.
+No display variables or extra launch flags are required.
 
 ### npm release setup
 

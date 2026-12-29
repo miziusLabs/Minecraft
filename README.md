@@ -73,5 +73,5 @@ macOS clients work on Apple Silicon and Intel. Managed data lives under
 ## Linux
 
 Linux x64 clients use the XDG data directory and download their own Java runtime.
-See the [Linux setup instructions](cli/README.md#linux-setup) for desktop dependencies
-and a headless Xvfb example.
+The CLI installs [Linux display dependencies](cli/README.md#linux-setup) automatically.
+It uses the desktop when available and manages a virtual display in headless sessions.

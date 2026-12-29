@@ -1,10 +1,11 @@
-import { spawn } from 'node:child_process';
+import type { ChildProcess } from 'node:child_process';
 import { open, readFile, mkdir, rm } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { createServer } from 'node:net';
 import path from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 import { initializeOptions, offlineUuid, readManifest, resolveVersion, writeJson } from './core.js';
+import { startClient } from './display.js';
 import { atomicWrite } from './download.js';
 import { install } from './install.js';
 import { acquireLock, identity, running, stopClient, type RunningClient } from './process.js';
@@ -61,7 +62,7 @@ export async function launch(root: string, packageRoot: string, requested: strin
   const uuid = offlineUuid(username);
   const release = await acquireLock(root);
   let record: RunningClient | undefined;
-  let child: ReturnType<typeof spawn> | undefined;
+  let child: ChildProcess | undefined;
   let childError: Error | undefined;
   try {
     const active = await running(root);
@@ -79,9 +80,8 @@ export async function launch(root: string, packageRoot: string, requested: strin
     await mkdir(path.dirname(log), { recursive: true });
     const output = await open(log, 'w');
     try {
-      child = spawn(installation.java, installation.launch(username, uuid, port, background), {
-        cwd: installation.instance, detached: true, windowsHide: false, stdio: ['ignore', output.fd, output.fd],
-      });
+      const args = installation.launch(username, uuid, port, background);
+      child = await startClient(installation.java, args, installation.instance, output.fd);
       child.on('error', error => { childError = error; });
     } finally { await output.close(); }
     if (!child.pid) throw new Error(`Could not start Minecraft. See ${log}`);
