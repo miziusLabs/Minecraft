@@ -9,9 +9,9 @@ Use the `minecraft` command to start and control a Minecraft client.
 
 ## Installation
 
-Run `npm install -g @mizius/minecraft`. The CLI downloads Java automatically.
+Run `npm install -g @mizius/minecraft`.
 
-On Linux, use the same launch command on desktops and in headless sandboxes. The CLI installs missing display dependencies on supported Linux systems and uses the desktop when available. Otherwise it starts a virtual display with software rendering and closes it when Minecraft exits.
+Use the same launch command on desktops and in headless sandboxes. The command installs missing display dependencies on supported Linux systems and uses the desktop when available. Otherwise it starts a virtual display with software rendering and closes it when Minecraft exits.
 
 ## Start and inspect
 
